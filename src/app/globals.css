@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #fafaf7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f1eb;
+  --text-primary: #11161f;
+  --text-secondary: #535c6b;
+  --border-subtle: #e5e3da;
+  --accent-primary: #0f4c81;
+}
+
+.dark {
+  --bg-canvas: #0b0f17;
+  --bg-surface: #121826;
+  --bg-subtle: #192233;
+  --text-primary: #f3f6fb;
+  --text-secondary: #98a3b6;
+  --border-subtle: #232d42;
+  --accent-primary: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle cartographic dot-grid backdrop */
+.atlas-grid-bg {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--text-secondary) 16%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-secondary) 46%, transparent);
+}

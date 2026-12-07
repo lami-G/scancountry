@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { Compass, Globe2, QrCode } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
+
+export function Navbar({ showQuickJump = true }: { showQuickJump?: boolean }) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-2.5 text-[var(--text-primary)]"
+        >
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500 dark:text-slate-950">
+            <QrCode className="h-4.5 w-4.5" />
+          </span>
+          <div className="flex flex-col leading-none">
+            <span className="text-base font-bold tracking-tight">AtlasQR</span>
+            <span className="text-[11px] font-medium text-[var(--text-secondary)]">
+              Global Country Profiles
+            </span>
+          </div>
+        </Link>
+
+        <nav className="flex items-center gap-2 sm:gap-4">
+          {showQuickJump ? (
+            <>
+              <a
+                href="#explorer"
+                className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
+              >
+                <Globe2 className="h-4 w-4" />
+                Explore 197 Nations
+              </a>
+              <a
+                href="#generator"
+                className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
+              >
+                <QrCode className="h-4 w-4" />
+                QR Studio
+              </a>
+            </>
+          ) : (
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-[var(--text-primary)] shadow-xs transition hover:bg-[var(--bg-subtle)]"
+            >
+              <Compass className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+              All Countries
+            </Link>
+          )}
+          <Link
+            href="/country/ethiopia"
+            className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-slate-400 hover:text-[var(--text-primary)] md:inline-flex"
+          >
+            Spotlight: Ethiopia
+          </Link>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+  );
+}
