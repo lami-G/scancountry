@@ -15,7 +15,7 @@ export function Navbar({ showQuickJump = true }: { showQuickJump?: boolean }) {
           </span>
           <div className="flex min-w-0 flex-col leading-none">
             <span className="truncate text-base font-bold tracking-tight">AtlasQR</span>
-            <span className="hidden truncate text-[11px] font-medium text-[var(--text-secondary)] min-[360px]:block">
+            <span className="hidden truncate text-[11px] font-medium text-[var(--text-secondary)] min-[420px]:block">
               Global Country Profiles
             </span>
           </div>

@@ -192,7 +192,7 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
     <section
       id="generator"
       aria-label="Live Country QR Code Generator"
-      className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl shadow-slate-900/5 dark:shadow-black/35"
+      className="relative scroll-mt-20 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl shadow-slate-900/5 dark:shadow-black/35"
     >
       {/* Subtle country flag palette top accent bar */}
       <div
@@ -358,7 +358,10 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
         </div>
 
         {/* Right: Scannable QR Preview Studio */}
-        <div className="flex min-w-0 flex-col items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-3.5 sm:p-6 lg:col-span-5">
+        <div
+          id="qr-preview"
+          className="flex min-w-0 scroll-mt-20 flex-col items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-3.5 sm:p-6 lg:col-span-5"
+        >
           {/* Style Toggle */}
           <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">

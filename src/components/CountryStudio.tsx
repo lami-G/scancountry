@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUp, Compass, QrCode, Search, Sparkles, X } from "lucide-react";
 import type { Continent, CountryRecord } from "@/types/country";
@@ -36,6 +36,20 @@ export function CountryStudio({ countries }: CountryStudioProps) {
   const selectedSlug = manualSlug ?? paramSlug ?? defaultCountry.slug;
   const [activeContinent, setActiveContinent] = useState<Continent | "All">("All");
   const [sortMode, setSortMode] = useState<SortMode>("name");
+  const [showFloatingJump, setShowFloatingJump] = useState(false);
+
+  useEffect(() => {
+    const el = document.getElementById("generator");
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowFloatingJump(!entry.isIntersecting);
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const selectedCountry = useMemo(
     () => countries.find((c) => c.slug === selectedSlug) || defaultCountry,
@@ -75,7 +89,8 @@ export function CountryStudio({ countries }: CountryStudioProps) {
   const handleSelectCountry = (country: CountryRecord, scrollToGenerator = false) => {
     setManualSlug(country.slug);
     if (scrollToGenerator && typeof document !== "undefined") {
-      const el = document.getElementById("generator");
+      const targetId = window.innerWidth < 1024 ? "qr-preview" : "generator";
+      const el = document.getElementById(targetId) || document.getElementById("generator");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -222,23 +237,25 @@ export function CountryStudio({ countries }: CountryStudioProps) {
         onSelectCountry={handleSelectCountry}
       />
 
-      {/* Mobile/Scroll Quick Jump Bar */}
-      <div className="fixed right-3 bottom-3 z-30 sm:right-6 sm:bottom-6 md:right-8 md:bottom-8">
-        <a
-          href="#generator"
-          className="inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-slate-900/95 px-3.5 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition hover:scale-105 dark:bg-sky-500/95 dark:text-slate-950 sm:px-4 sm:py-2.5"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={selectedCountry.flagUrl}
-            alt=""
-            className="h-3.5 w-5 shrink-0 rounded-xs border border-white/20 object-cover"
-          />
-          <QrCode className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{selectedCountry.name} QR</span>
-          <ArrowUp className="h-3.5 w-3.5 shrink-0" />
-        </a>
-      </div>
+      {/* Mobile/Scroll Quick Jump Bar (only visible when scrolled past QR Studio) */}
+      {showFloatingJump && (
+        <div className="fixed right-3 bottom-3 z-30 sm:right-6 sm:bottom-6 md:right-8 md:bottom-8">
+          <a
+            href="#qr-preview"
+            className="inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-slate-900/95 px-3.5 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition hover:scale-105 dark:bg-sky-500/95 dark:text-slate-950 sm:px-4 sm:py-2.5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={selectedCountry.flagUrl}
+              alt=""
+              className="h-3.5 w-5 shrink-0 rounded-xs border border-white/20 object-cover"
+            />
+            <QrCode className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{selectedCountry.name} QR</span>
+            <ArrowUp className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        </div>
+      )}
     </div>
   );
 }
