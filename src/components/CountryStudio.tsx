@@ -92,9 +92,9 @@ export function CountryStudio({ countries }: CountryStudioProps) {
   }, [countries, searchQuery]);
 
   return (
-    <div className="space-y-16">
+    <div className="min-w-0 space-y-10 sm:space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-10 shadow-sm sm:px-10 sm:py-14">
+      <section className="relative min-w-0 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-8 shadow-sm sm:px-10 sm:py-14">
         <div className="atlas-grid-bg pointer-events-none absolute inset-0 opacity-75" />
         <div
           className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full opacity-20 blur-3xl transition-colors duration-700"
@@ -102,19 +102,19 @@ export function CountryStudio({ countries }: CountryStudioProps) {
         />
 
         <div className="relative mx-auto max-w-4xl space-y-6 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] shadow-2xs">
-            <Compass className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-            <span>197 Sovereign & Recognized Nations • Instant PNG & SVG Export</span>
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 px-3.5 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] shadow-2xs sm:text-xs">
+            <Compass className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
+            <span>197 Sovereign & Recognized Nations • PNG & SVG Export</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
             One Scan.{" "}
             <span className="font-serif font-medium italic text-sky-700 dark:text-sky-400">
               Discover a Country.
             </span>
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             Select any country around the world to generate a permanent, scannable QR code. Download
             it in high-resolution PNG or vector SVG, and open an interactive digital profile
             featuring accurate maps, flags, and cultural heritage.
@@ -223,20 +223,20 @@ export function CountryStudio({ countries }: CountryStudioProps) {
       />
 
       {/* Mobile/Scroll Quick Jump Bar */}
-      <div className="fixed right-4 bottom-4 z-30 md:right-8 md:bottom-8">
+      <div className="fixed right-3 bottom-3 z-30 sm:right-6 sm:bottom-6 md:right-8 md:bottom-8">
         <a
           href="#generator"
-          className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition hover:scale-105 dark:bg-sky-500/95 dark:text-slate-950"
+          className="inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-slate-900/95 px-3.5 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition hover:scale-105 dark:bg-sky-500/95 dark:text-slate-950 sm:px-4 sm:py-2.5"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={selectedCountry.flagUrl}
             alt=""
-            className="h-3.5 w-5 rounded-xs border border-white/20 object-cover"
+            className="h-3.5 w-5 shrink-0 rounded-xs border border-white/20 object-cover"
           />
-          <QrCode className="h-3.5 w-3.5" />
-          <span>{selectedCountry.name} QR</span>
-          <ArrowUp className="h-3.5 w-3.5" />
+          <QrCode className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">{selectedCountry.name} QR</span>
+          <ArrowUp className="h-3.5 w-3.5 shrink-0" />
         </a>
       </div>
     </div>

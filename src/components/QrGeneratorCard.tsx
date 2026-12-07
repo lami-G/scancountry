@@ -202,9 +202,9 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
         }}
       />
 
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="grid grid-cols-1 gap-6 p-4 sm:gap-8 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
         {/* Left: Selected Country Preview Details */}
-        <div className="space-y-6 lg:col-span-7">
+        <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
               <Sparkles className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
@@ -215,13 +215,13 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
             </span>
           </div>
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="relative shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-slate-100 shadow-md dark:bg-slate-800">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="relative w-32 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-slate-100 shadow-md dark:bg-slate-800 sm:w-40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={country.flagUrl}
                 alt={`Official flag of ${country.name}`}
-                className="h-24 w-32 object-cover sm:h-28 sm:w-38"
+                className="aspect-[4/3] w-full object-cover"
               />
             </div>
 
@@ -229,10 +229,10 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
               <p className="text-xs font-semibold tracking-wider uppercase text-sky-700 dark:text-sky-400">
                 {country.subregion}
               </p>
-              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              <h2 className="break-words text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                 {country.name}
               </h2>
-              <p className="text-sm text-[var(--text-secondary)]">
+              <p className="break-words text-sm text-[var(--text-secondary)]">
                 {country.officialName}
                 {country.nativeName !== country.name ? ` · ${country.nativeName}` : ""}
               </p>
@@ -274,10 +274,10 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
           </div>
 
           {/* Profile Link CTA + Localhost Scan Helper */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <Link
               href={relativePath}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 sm:w-auto"
             >
               Open Live Country Profile
               <ArrowUpRight className="h-4 w-4" />
@@ -285,7 +285,7 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
 
             <a
               href="#explorer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)] sm:w-auto"
             >
               Switch Country
             </a>
@@ -337,7 +337,7 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
                       setUrlMode(e.target.value.trim() ? "custom" : "origin");
                     }}
                     placeholder="https://your-public-domain.com"
-                    className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-sky-500"
+                    className="min-w-0 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-sky-500"
                   />
                   {urlMode === "custom" && (
                     <button
@@ -358,12 +358,12 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
         </div>
 
         {/* Right: Scannable QR Preview Studio */}
-        <div className="flex flex-col items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-5 sm:p-6 lg:col-span-5">
+        <div className="flex min-w-0 flex-col items-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-3.5 sm:p-6 lg:col-span-5">
           {/* Style Toggle */}
-          <div className="mb-4 flex w-full items-center justify-between gap-2">
+          <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              {includeFlagBadge ? "ECC-H • Flag Emblem" : "ECC-M • Classic Matrix"}
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span>{includeFlagBadge ? "ECC-H • Flag Emblem" : "ECC-M • Classic Matrix"}</span>
             </span>
             <button
               type="button"
@@ -375,14 +375,14 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
           </div>
 
           {/* High-Contrast Scannable White QR Surface */}
-          <div className="relative flex w-full max-w-[280px] flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 shadow-lg">
-            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white">
+          <div className="relative flex w-full max-w-[260px] flex-col items-center rounded-2xl border border-slate-200 bg-white p-3 shadow-lg sm:max-w-[280px] sm:p-4">
+            <div className="relative w-full overflow-hidden rounded-xl bg-white">
               {isGenerating && !qrDataUrl ? (
-                <div className="flex h-full w-full animate-pulse items-center justify-center rounded-xl bg-slate-100 text-xs font-medium text-slate-400">
+                <div className="flex aspect-square w-full animate-pulse items-center justify-center rounded-xl bg-slate-100 text-xs font-medium text-slate-400">
                   Generating QR...
                 </div>
               ) : errorMsg ? (
-                <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-rose-600">
+                <div className="flex aspect-square w-full items-center justify-center p-4 text-center text-xs text-rose-600">
                   {errorMsg}
                 </div>
               ) : (
@@ -390,37 +390,37 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
                 <img
                   src={qrDataUrl}
                   alt={`Scannable QR code for ${country.name} country profile`}
-                  className={`h-full w-full object-contain transition-opacity duration-200 ${
+                  className={`block aspect-square w-full object-contain transition-opacity duration-200 ${
                     isGenerating ? "opacity-60" : "opacity-100"
                   }`}
                 />
               )}
             </div>
 
-            <div className="mt-3 flex w-full items-center justify-between border-t border-slate-100 pt-2.5">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="mt-2.5 flex w-full items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+              <div className="flex min-w-0 items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={country.flagUrl}
                   alt=""
-                  className="h-4 w-5.5 rounded-xs border border-slate-200 object-cover shrink-0"
+                  className="h-4 w-5.5 shrink-0 rounded-xs border border-slate-200 object-cover"
                 />
                 <span className="truncate text-xs font-bold text-slate-900">
                   {country.name}
                 </span>
               </div>
-              <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-400">
+              <span className="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-slate-400">
                 Scan Me
               </span>
             </div>
           </div>
 
           {/* Target URL Preview Bar */}
-          <div className="mt-4 flex w-full items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+          <div className="mt-4 flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
             <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
             <span
               title={targetUrl}
-              className="flex-1 truncate font-mono text-[11px] text-[var(--text-secondary)]"
+              className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--text-secondary)]"
             >
               {targetUrl}
             </span>
@@ -434,41 +434,45 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
           </div>
 
           {/* Primary Actions: Download PNG, Download SVG, Copy Link, Share */}
-          <div className="mt-4 grid w-full grid-cols-2 gap-2.5">
+          <div className="mt-4 grid w-full grid-cols-1 gap-2 min-[340px]:grid-cols-2 sm:gap-2.5">
             <button
               type="button"
               onClick={handleDownloadPng}
               disabled={isGenerating || downloadingType !== null}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60 cursor-pointer"
+              className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60 cursor-pointer"
             >
-              <ImageIcon className="h-4 w-4" />
-              {downloadingType === "png" ? "Saving..." : "Download PNG"}
+              <ImageIcon className="h-4 w-4 shrink-0" />
+              <span className="truncate">
+                {downloadingType === "png" ? "Saving..." : "Download PNG"}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadSvg}
               disabled={isGenerating || downloadingType !== null}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] disabled:opacity-60 cursor-pointer"
+              className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] disabled:opacity-60 cursor-pointer"
             >
-              <Download className="h-4 w-4" />
-              {downloadingType === "svg" ? "Saving..." : "Download SVG"}
+              <Download className="h-4 w-4 shrink-0" />
+              <span className="truncate">
+                {downloadingType === "svg" ? "Saving..." : "Download SVG"}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] cursor-pointer"
+              className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-700 dark:text-emerald-300">Copied!</span>
+                  <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span className="truncate text-emerald-700 dark:text-emerald-300">Copied!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4" />
-                  Copy Link
+                  <Copy className="h-4 w-4 shrink-0" />
+                  <span className="truncate">Copy Link</span>
                 </>
               )}
             </button>
@@ -476,10 +480,10 @@ export function QrGeneratorCard({ country }: QrGeneratorCardProps) {
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] cursor-pointer"
+              className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition hover:bg-[var(--bg-subtle)] cursor-pointer"
             >
-              <Share2 className="h-4 w-4" />
-              {sharedStatus || "Share Profile"}
+              <Share2 className="h-4 w-4 shrink-0" />
+              <span className="truncate">{sharedStatus || "Share Profile"}</span>
             </button>
           </div>
 

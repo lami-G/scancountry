@@ -90,7 +90,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
     <div className="flex min-h-screen flex-col">
       <Navbar showQuickJump={false} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-8 px-3 pt-5 pb-16 sm:space-y-10 sm:px-6 sm:pt-6 lg:px-8">
         {/* Top Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <Link
@@ -125,9 +125,9 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             style={{ backgroundColor: country.palette.secondary }}
           />
 
-          <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="relative grid grid-cols-1 gap-6 p-4 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:items-center">
             {/* Large Prominent Official Flag */}
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-slate-100 shadow-lg dark:bg-slate-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -145,7 +145,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             </div>
 
             {/* Editorial Title, Native Name, Introduction & Actions */}
-            <div className="space-y-5 lg:col-span-7">
+            <div className="min-w-0 space-y-5 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-2xs"
@@ -168,10 +168,10 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
               </div>
 
               <div className="space-y-1.5">
-                <h1 className="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+                <h1 className="break-words text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
                   {country.name}
                 </h1>
-                <p className="font-serif text-lg italic text-[var(--text-secondary)] sm:text-xl">
+                <p className="break-words font-serif text-base italic text-[var(--text-secondary)] sm:text-xl">
                   {country.officialName}
                 </p>
               </div>
@@ -186,8 +186,8 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
         </section>
 
         {/* Key Country Statistics Grid */}
-        <section aria-label="Country Statistics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+        <section aria-label="Country Statistics" className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Building2 className="h-4 w-4 text-sky-600 dark:text-sky-400" />
               Capital City
@@ -200,7 +200,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               Population
@@ -213,25 +213,25 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Banknote className="h-4 w-4 text-amber-600 dark:text-amber-400" />
               National Currency
             </div>
-            <p className="mt-2 text-xl font-bold text-[var(--text-primary)]">
+            <p className="mt-2 break-words text-xl font-bold text-[var(--text-primary)]">
               {country.currencies.map((c) => c.name).join(", ") || "—"}
             </p>
-            <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
+            <p className="mt-1 break-words font-mono text-xs text-[var(--text-secondary)]">
               {country.currencies.map((c) => `${c.code} (${c.symbol})`).join(" · ")}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Languages className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               Official Language{country.languages.length > 1 ? "s" : ""}
             </div>
-            <p className="mt-2 text-lg font-bold leading-snug text-[var(--text-primary)]">
+            <p className="mt-2 break-words text-lg font-bold leading-snug text-[var(--text-primary)]">
               {country.languages.join(", ")}
             </p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -240,7 +240,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Compass className="h-4 w-4 text-rose-600 dark:text-rose-400" />
               Continent & Region
@@ -251,7 +251,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             <p className="mt-1 text-xs text-[var(--text-secondary)]">{country.subregion}</p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-2xs">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xs sm:p-5">
             <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               <Maximize2 className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               Territory & Codes
@@ -259,7 +259,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
             <p className="mt-2 text-xl font-bold text-[var(--text-primary)]">
               {formatArea(country.areaKm2)}
             </p>
-            <p className="mt-1 flex items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
+            <p className="mt-1 flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
               {country.callingCode && (
                 <span className="inline-flex items-center gap-1">
                   <Phone className="h-3 w-3" />
@@ -277,11 +277,11 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
         </section>
 
         {/* Interesting Cultural & Geographical Facts + Borders */}
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Interesting Facts */}
           <section
             aria-label="Interesting Facts"
-            className="space-y-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8 lg:col-span-8"
+            className="min-w-0 space-y-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-sm sm:p-8 lg:col-span-8"
           >
             <div className="flex items-center gap-2.5">
               <span
@@ -327,7 +327,7 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
           {/* Geographical Neighbors & Location Context */}
           <section
             aria-label="Location and Neighboring Countries"
-            className="flex flex-col justify-between space-y-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8 lg:col-span-4"
+            className="flex min-w-0 flex-col justify-between space-y-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-sm sm:p-8 lg:col-span-4"
           >
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
@@ -415,40 +415,44 @@ export default async function CountryProfilePage({ params }: CountryPageProps) {
         >
           <Link
             href={`/country/${prevCountry.slug}`}
-            className="inline-flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-slate-400"
+            className="inline-flex min-w-0 items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-slate-400"
           >
-            <ArrowLeft className="h-4 w-4 text-[var(--text-secondary)]" />
+            <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={prevCountry.flagUrl}
               alt=""
-              className="h-5 w-7 rounded-xs border border-black/10 object-cover"
+              className="h-5 w-7 shrink-0 rounded-xs border border-black/10 object-cover"
             />
-            <div className="text-left">
+            <div className="min-w-0 text-left">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 Previous
               </p>
-              <p className="text-sm font-bold text-[var(--text-primary)]">{prevCountry.name}</p>
+              <p className="truncate text-sm font-bold text-[var(--text-primary)]">
+                {prevCountry.name}
+              </p>
             </div>
           </Link>
 
           <Link
             href={`/country/${nextCountry.slug}`}
-            className="inline-flex items-center justify-end gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-slate-400"
+            className="inline-flex min-w-0 items-center justify-end gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition hover:border-slate-400"
           >
-            <div className="text-right">
+            <div className="min-w-0 text-right">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                 Next
               </p>
-              <p className="text-sm font-bold text-[var(--text-primary)]">{nextCountry.name}</p>
+              <p className="truncate text-sm font-bold text-[var(--text-primary)]">
+                {nextCountry.name}
+              </p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={nextCountry.flagUrl}
               alt=""
-              className="h-5 w-7 rounded-xs border border-black/10 object-cover"
+              className="h-5 w-7 shrink-0 rounded-xs border border-black/10 object-cover"
             />
-            <ArrowRight className="h-4 w-4 text-[var(--text-secondary)]" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
           </Link>
         </nav>
       </main>

@@ -21,10 +21,10 @@ export function CountryMapPanel({ country, maps }: CountryMapPanelProps) {
   const labelBelow = capY < 56;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Primary Cartographic Silhouette & Context Map */}
-      <div className="flex flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm lg:col-span-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-4">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm lg:col-span-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="flex items-center gap-2.5">
             <span
               className="flex h-8 w-8 items-center justify-center rounded-xl shadow-2xs"
@@ -223,7 +223,7 @@ export function CountryMapPanel({ country, maps }: CountryMapPanelProps) {
       </div>
 
       {/* Right Column: Global Orthographic Globe Locator + Coordinates */}
-      <div className="flex flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-sm lg:col-span-4">
+      <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-sm sm:p-5 lg:col-span-4">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-sky-600 dark:text-sky-400">
             <Globe2 className="h-4 w-4" />
@@ -240,7 +240,7 @@ export function CountryMapPanel({ country, maps }: CountryMapPanelProps) {
             viewBox={`0 0 ${maps.globe.size} ${maps.globe.size}`}
             role="img"
             aria-label={`Global position of ${country.name} on Earth`}
-            className="h-56 w-56 drop-shadow-md sm:h-60 sm:w-60"
+            className="h-48 w-48 max-w-full drop-shadow-md sm:h-60 sm:w-60"
           >
             <defs>
               <radialGradient id={`globe-ocean-${country.cca2}`} cx="38%" cy="32%" r="68%">

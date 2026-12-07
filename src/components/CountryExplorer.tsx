@@ -37,20 +37,20 @@ export function CountryExplorer({
   const filterTabs: (Continent | "All")[] = ["All", ...CONTINENTS];
 
   return (
-    <section id="explorer" className="space-y-6">
+    <section id="explorer" className="min-w-0 space-y-5 sm:space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-sky-700 dark:text-sky-400">
             <Globe2 className="h-3.5 w-3.5" />
             Interactive Country Explorer
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          <h2 className="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
             Select any country to generate its QR code
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 sm:w-64 sm:flex-none">
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative w-full min-w-0 sm:w-64">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
             <input
               type="text"
@@ -98,7 +98,7 @@ export function CountryExplorer({
       </div>
 
       {/* Continent Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="-mx-1 flex max-w-full items-center gap-2 overflow-x-auto px-1 pb-1">
         {filterTabs.map((tab) => {
           const isActive = activeContinent === tab;
           const count = tab === "All" ? allCount : continentCounts[tab] || 0;
@@ -175,7 +175,7 @@ export function CountryExplorer({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {countries.map((country) => {
             const isSelected = country.slug === selectedSlug;
             return (
@@ -222,7 +222,7 @@ export function CountryExplorer({
                         href={`/country/${country.slug}`}
                         onClick={(e) => e.stopPropagation()}
                         title={`Open ${country.name} profile`}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-slate-900 opacity-0 shadow-sm transition group-hover:opacity-100 hover:bg-white"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-slate-900 opacity-90 shadow-sm transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>

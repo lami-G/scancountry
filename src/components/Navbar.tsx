@@ -5,23 +5,23 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Navbar({ showQuickJump = true }: { showQuickJump?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 text-[var(--text-primary)]"
+          className="group inline-flex min-w-0 items-center gap-2 text-[var(--text-primary)] sm:gap-2.5"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500 dark:text-slate-950">
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105 dark:bg-sky-500 dark:text-slate-950">
             <QrCode className="h-4.5 w-4.5" />
           </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-tight">AtlasQR</span>
-            <span className="text-[11px] font-medium text-[var(--text-secondary)]">
+          <div className="flex min-w-0 flex-col leading-none">
+            <span className="truncate text-base font-bold tracking-tight">AtlasQR</span>
+            <span className="hidden truncate text-[11px] font-medium text-[var(--text-secondary)] min-[360px]:block">
               Global Country Profiles
             </span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-2 sm:gap-4">
+        <nav className="flex shrink-0 items-center gap-2 sm:gap-4">
           {showQuickJump ? (
             <>
               <a
@@ -42,10 +42,10 @@ export function Navbar({ showQuickJump = true }: { showQuickJump?: boolean }) {
           ) : (
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-[var(--text-primary)] shadow-xs transition hover:bg-[var(--bg-subtle)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] shadow-xs transition hover:bg-[var(--bg-subtle)] sm:px-3.5 sm:text-sm"
             >
               <Compass className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-              All Countries
+              <span>All Countries</span>
             </Link>
           )}
           <Link
